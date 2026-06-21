@@ -7,11 +7,15 @@ import { Suspense } from "react";
 
 // แยกส่วนที่ใช้ useSearchParams ออกมา
 function MoneyShareResult() {
+  // const router = useRouter();
+  
+  // 1. เรียกใช้งาน useSearchParams เพื่อดึงค่าจาก URL
   const searchParams = useSearchParams();
-  const inputmoney = searchParams.get("inputmoney");
-  const people = searchParams.get("People");
-  const moneyShare = searchParams.get("moneyShare");
 
+  // 2. ดึงค่าแต่ละตัวตาม key ที่ส่งมา (ถ้าไม่มีค่าให้ใส่ค่า default ไว้)
+  const inputmoney = searchParams.get("inputmoney") || "0";
+  const people = searchParams.get("people") || "0";
+  const moneyShare = searchParams.get("moneyShare") || "0.00";
   // ฟังก์ชันจัดรูปแบบตัวเลขให้มีทศนิยม 2 ตำแหน่ง
   const formatNumber = (value: string | null) => {
     if (!value) return "0.00";

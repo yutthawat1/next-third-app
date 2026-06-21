@@ -24,7 +24,7 @@ export default function Page() {
     // คำนวณการแชร์เงิน
     const moneyShare = (Number(inputmoney) / Number(people)).toFixed(2);
     // เปิดไปหน้า /moneyshareoutput และส่งค่าเงิน,จำนวนคนและการแชร์เงินไปยังหน้านี้ 
-    router.push(`/moneyshareoutput?money=${inputmoney}&people=${people}&moneyShare=${moneyShare}`);
+    router.push(`/moneyshareoutput?inputmoney=${inputmoney}&people=${people}&moneyShare=${moneyShare}`);
   };
 
 
